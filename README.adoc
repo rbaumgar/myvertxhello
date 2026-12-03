@@ -59,7 +59,7 @@ $ oc login -u developer -p developer
 
 $ oc new-project MY_PROJECT_NAME
 
-$ mvn clean fabric8:deploy -Popenshift
+$ mvn clean package oc:deploy -Popenshift
 ----
 
 == More Information

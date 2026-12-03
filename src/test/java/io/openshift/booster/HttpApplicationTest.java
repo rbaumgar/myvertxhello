@@ -88,4 +88,15 @@ public class HttpApplicationTest {
                 async.complete();
             });
     }    
+
+    @Test
+    public void healthCheckTest(TestContext context) {
+        Async async = context.async();
+        client.get(8080, "localhost", "/health")
+            .send(resp -> {
+                context.assertTrue(resp.succeeded());
+                context.assertEquals(200, resp.result().statusCode());
+                async.complete();
+            });
+    }
 }

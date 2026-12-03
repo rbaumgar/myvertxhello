@@ -113,7 +113,7 @@
           <plugin>
             <groupId>org.eclipse.jkube</groupId>
             <artifactId>openshift-maven-plugin</artifactId>
-            <version>1.13.1.redhat-00058</version>
+            <version>1.20.0</version>
             <executions>
               <execution>
                 <id>fmp</id>
@@ -126,9 +126,9 @@
             <configuration>
               <enricher>                
                 <config>
-                  <vertx-health-check>
+                  <jkube-healthcheck-vertx>
                     <path>/health</path>
-                  </vertx-health-check>
+                  </jkube-healthcheck-vertx>
                 </config>
               </enricher>
             

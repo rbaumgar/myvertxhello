@@ -10,7 +10,7 @@ import static io.vertx.core.http.HttpHeaders.CONTENT_TYPE;
 
 public class HttpApplication extends AbstractVerticle {
 
-    protected static final String template = "Hello from OpenShift Eclipse Che, %s!";
+    protected static final String template = "Hello from OpenShift DevSpaces, %s!";
     protected static final String goodbyeTemplate = "Goodbye %s";
 
     @Override
@@ -20,6 +20,7 @@ public class HttpApplication extends AbstractVerticle {
 
         router.get("/api/greeting").handler(this::greeting);
         router.get("/api/goodbye").handler(this::goodbye);
+        router.get("/health").handler(this::health);
         router.get("/*").handler(StaticHandler.create());
 
         // Create the HTTP server and pass the "accept" method to the request handler.
@@ -38,6 +39,7 @@ public class HttpApplication extends AbstractVerticle {
         if (name == null) {
             name = "World";
         }
+        System.out.println("Greeting " + name);
 
         JsonObject response = new JsonObject().put("content", String.format(template, name));
 
@@ -49,7 +51,13 @@ public class HttpApplication extends AbstractVerticle {
         if (name == null) {
             name = "World";
         }
+        System.out.println("Goodbye " + name);
+        
         JsonObject response = new JsonObject().put("content", String.format(goodbyeTemplate, name));
         rc.response().putHeader(CONTENT_TYPE, "application/json; charset=utf-8").end(response.encodePrettily());
+    }
+
+    private void health(RoutingContext rc) {
+        rc.response().setStatusCode(200).end();
     }
 }
