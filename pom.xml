@@ -14,7 +14,7 @@
   <description>Exposes an HTTP API using Vert.x</description>
 
   <properties>
-    <vertx.version>3.9.5</vertx.version>
+    <vertx.version>3.9.16</vertx.version>
     <vertx-maven-plugin.version>1.0.13</vertx-maven-plugin.version>
     <vertx.verticle>io.openshift.booster.HttpApplication</vertx.verticle>
   </properties>
@@ -79,7 +79,7 @@
    <dependency>
       <groupId>ch.qos.logback</groupId>
       <artifactId>logback-core</artifactId>
-      <version>1.4.12</version>
+      <version>1.5.13</version>
     </dependency>
    </dependencies>
 
