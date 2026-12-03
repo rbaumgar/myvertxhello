@@ -11,6 +11,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import static io.openshift.booster.HttpApplication.template;
+import static io.openshift.booster.HttpApplication.goodbyeTemplate;
 //import static org.assertj.core.api.Assertions.assertThat;
 
 @RunWith(VertxUnitRunner.class)
@@ -60,4 +61,31 @@ public class HttpApplicationTest {
             });
     }
 
+    @Test
+    public void callGoodbyeTest(TestContext context) {
+        // Send a request and get a response
+        Async async = context.async();
+        client.get(8080, "localhost", "/api/goodbye")
+            .send(resp -> {
+                context.assertTrue(resp.succeeded());
+                context.assertEquals(resp.result().statusCode(), 200);
+                String content = resp.result().bodyAsJsonObject().getString("content");
+                context.assertEquals(content, String.format(goodbyeTemplate, "World"));
+                async.complete();
+            });
+    }
+
+    @Test
+    public void callGoodbyeWithParamTest(TestContext context) {
+        // Send a request and get a response
+        Async async = context.async();
+        client.get(8080, "localhost", "/api/goodbye?name=Charles")
+            .send(resp -> {
+                context.assertTrue(resp.succeeded());
+                context.assertEquals(resp.result().statusCode(), 200);
+                String content = resp.result().bodyAsJsonObject().getString("content");
+                context.assertEquals(content, String.format(goodbyeTemplate, "Charles"));
+                async.complete();
+            });
+    }    
 }

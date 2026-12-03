@@ -28,6 +28,12 @@ $ curl http://localhost:8080/api/greeting
 
 $ curl http://localhost:8080/api/greeting?name=Sarah
 {"content":"Hello, Sarah!"}
+
+$ curl http://localhost:8080/api/goodbye
+{"content":"Goodbye World"}
+
+$ curl http://localhost:8080/api/goodbye?name=Sarah
+{"content":"Goodbye Sarah"}
 ----
 
 
